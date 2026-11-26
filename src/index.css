@@ -1,0 +1,40 @@
+﻿@import "tailwindcss";
+
+/* Modo oscuro controlado por la clase "dark" en <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Paleta tomada del logo (azul #2456A5) */
+@theme {
+  --color-brand: #2456a5;
+  --color-brand-deep: #173a73;
+  --color-brand-bright: #3b74cf;
+  --color-brand-soft: #eaf0fa;
+  --color-navy: #0a1a33;
+  --color-navy-2: #0e2240;
+  --color-navy-3: #12294d;
+  --color-night: #071326;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--color-navy);
+  background: #fff;
+}
+html.dark body {
+  color: #e6edf8;
+  background: var(--color-navy);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+

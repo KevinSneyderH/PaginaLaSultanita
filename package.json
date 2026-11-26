@@ -1,0 +1,27 @@
+{
+    "name":  "chatbotventas",
+    "devDependencies":  {
+                            "@tailwindcss/vite":  "^4.3.5",
+                            "@types/bun":  "latest",
+                            "@types/react":  "^19.3.3",
+                            "@types/react-dom":  "^19.3.0",
+                            "@vitejs/plugin-react":  "^6.3.0",
+                            "tailwindcss":  "^4.3.5",
+                            "vite":  "^8.4.0"
+                        },
+    "peerDependencies":  {
+                             "typescript":  "^7.0.2"
+                         },
+    "dependencies":  {
+                         "lucide-react":  "^1.81.0",
+                         "react":  "^19.3.1",
+                         "react-dom":  "^19.3.1"
+                     },
+    "scripts":  {
+                    "dev":  "vite",
+                    "build":  "tsc \u0026\u0026 vite build",
+                    "preview":  "vite preview"
+                },
+    "private":  true,
+    "type":  "module"
+}
