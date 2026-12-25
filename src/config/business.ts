@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Configuración centralizada del negocio.
  * Edita aquí los datos de contacto: se reflejan en toda la página.
  */
@@ -22,7 +22,7 @@ export const business = {
   /** Horarios editables */
   schedule: [
     { days: "Lunes a Viernes", hours: "8:00 a.m. – 12:00 m. y 1:30 p.m. – 5:00 p.m." },
-    { days: "Sábados", hours: "8:00 a.m. – 12:00 m." },
+    { days: "Sábados", hours: "8:00 a.m. – 12:30 p.m." },
     { days: "Domingos y festivos", hours: "Cerrado" },
   ],
 

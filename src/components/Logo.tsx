@@ -8,10 +8,11 @@ interface Props {
  */
 export default function Logo({ className = "h-10" }: Props) {
   const alt = "Recuperadora La Sultanita S.A.S";
+  const base = import.meta.env.BASE_URL;
   return (
     <>
-      <img src="/images/logo.webp" alt={alt} className={`w-auto dark:hidden ${className}`} />
-      <img src="/images/logo-white.webp" alt={alt} className={`hidden w-auto dark:block ${className}`} />
+      <img src={`${base}images/logo.webp`} alt={alt} className={`w-auto dark:hidden ${className}`} />
+      <img src={`${base}images/logo-white.webp`} alt={alt} className={`hidden w-auto dark:block ${className}`} />
     </>
   );
 }

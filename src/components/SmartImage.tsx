@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { ImageOff } from "lucide-react";
 
 interface Props {
@@ -7,14 +7,26 @@ interface Props {
   alt: string;
   className?: string;
   priority?: boolean;
+  fit?: "cover" | "contain";
+  width?: number;
+  height?: number;
 }
 
 /**
  * Imagen que busca /images/<file>. Si no existe (o falla), muestra un
  * placeholder industrial indicando el archivo exacto que se debe subir.
  */
-export default function SmartImage({ file, alt, className = "", priority = false }: Props) {
-  const [failed, setFailed] = useState(false);
+export default function SmartImage({
+  file,
+  alt,
+  className = "",
+  priority = false,
+  fit = "cover",
+  width = 1024,
+  height = 768,
+}: Props) {
+  const [failedFile, setFailedFile] = useState<string | null>(null);
+  const failed = failedFile === file;
 
   if (failed) {
     return (
@@ -36,14 +48,19 @@ export default function SmartImage({ file, alt, className = "", priority = false
     );
   }
 
+  const fitClass = fit === "contain" ? "object-contain" : "object-cover";
+
   return (
     <img
-      src={`/images/${file}`}
+      src={`${import.meta.env.BASE_URL}images/${file}`}
       alt={alt}
+      width={width}
+      height={height}
       loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : undefined}
       decoding="async"
-      onError={() => setFailed(true)}
-      className={`object-cover ${className}`}
+      onError={() => setFailedFile(file)}
+      className={`${fitClass} ${className}`}
     />
   );
 }

@@ -1,4 +1,4 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 
 /* Modo oscuro controlado por la clase "dark" en <html> */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -15,9 +15,19 @@
   --color-night: #071326;
 }
 
+:root {
+  --target-size: 24px;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
+  scroll-padding-top: calc(5.5rem + env(safe-area-inset-top, 0px));
   color-scheme: light;
 }
 html.dark {
@@ -28,13 +38,274 @@ body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color: var(--color-navy);
   background: #fff;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
 }
 html.dark body {
   color: #e6edf8;
   background: var(--color-navy);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+/* Legibilidad y prevención de desbordamiento en pantallas estrechas */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p,
+li {
+  text-wrap: pretty;
+}
+:where(a, code) {
+  overflow-wrap: anywhere;
+}
+img,
+video {
+  max-inline-size: 100%;
 }
 
+/* Áreas táctiles mínimas cómodas para celular y escritorio */
+:where(button, nav a) {
+  min-block-size: var(--target-size);
+  min-inline-size: var(--target-size);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Contención de scroll en modales nativos */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* ===========================
+   Animaciones profesionales
+   (Solo compositor: opacity / transform / scale / translate)
+   =========================== */
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes hero-bg-settle {
+  from {
+    scale: 1.07;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+@keyframes menu-drop-in {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes popover-pop-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes scroll-progress-grow {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
+@keyframes header-elevate {
+  from {
+    box-shadow: 0 0 0 0 rgb(10 26 51 / 0);
+  }
+  to {
+    box-shadow: 0 8px 24px -12px rgb(10 26 51 / 0.22);
+  }
+}
+
+@keyframes hero-parallax {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 12%;
+  }
+}
+
+@keyframes reveal-enter {
+  from {
+    opacity: 0;
+    translate: 0 26px;
+    scale: 0.98;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+/* Por defecto todo es visible (sin movimiento o sin soporte) */
+.hero-stagger {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-stagger {
+    animation: hero-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .hero-delay-1 {
+    animation-delay: 80ms;
+  }
+  .hero-delay-2 {
+    animation-delay: 160ms;
+  }
+  .hero-delay-3 {
+    animation-delay: 240ms;
+  }
+
+  .hero-bg-motion {
+    animation: hero-bg-settle 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .mobile-menu-panel {
+    animation: menu-drop-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .chat-popover-panel {
+    transform-origin: bottom right;
+    animation: popover-pop-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Transición suave de entrada/salida para el visor <dialog> */
+  dialog.lightbox-dialog {
+    opacity: 0;
+    scale: 0.95;
+    translate: 0 10px;
+    transition:
+      opacity 0.22s ease-out,
+      scale 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      translate 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      display 0.24s,
+      overlay 0.24s;
+    transition-behavior: allow-discrete;
+  }
+  dialog.lightbox-dialog[open] {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+  @starting-style {
+    dialog.lightbox-dialog[open] {
+      opacity: 0;
+      scale: 0.95;
+      translate: 0 10px;
+    }
+  }
+  dialog.lightbox-dialog::backdrop {
+    background-color: rgb(7 19 38 / 0);
+    transition:
+      background-color 0.22s ease-out,
+      display 0.24s,
+      overlay 0.24s;
+    transition-behavior: allow-discrete;
+  }
+  dialog.lightbox-dialog[open]::backdrop {
+    background-color: rgb(7 19 38 / 0.84);
+  }
+  @starting-style {
+    dialog.lightbox-dialog[open]::backdrop {
+      background-color: rgb(7 19 38 / 0);
+    }
+  }
+
+  /* Animaciones nativas vinculadas al scroll (compositor puro) */
+  @supports ((animation-timeline: scroll()) and (animation-range: 0px 100px)) {
+    .scroll-progress-bar {
+      display: block;
+      transform-origin: left center;
+      animation: scroll-progress-grow auto linear both;
+      animation-timeline: scroll(root);
+    }
+
+    .site-header {
+      animation: header-elevate auto linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 120px;
+    }
+
+    .hero-parallax-layer {
+      animation: hero-parallax auto linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 700px;
+    }
+  }
+
+  /* Entrada progresiva de secciones y tarjetas al hacer scroll */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .reveal {
+      animation: reveal-enter auto cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+  }
+
+  /* Fallback con IntersectionObserver solo cuando falta soporte nativo */
+  .reveal-fallback-ready .reveal {
+    opacity: 0;
+    translate: 0 22px;
+    scale: 0.985;
+    transition:
+      opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      translate 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      scale 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal-fallback-ready .reveal.is-visible {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+  .reveal-fallback-ready .reveal-delay-1 {
+    transition-delay: 60ms;
+  }
+  .reveal-fallback-ready .reveal-delay-2 {
+    transition-delay: 120ms;
+  }
+  .reveal-fallback-ready .reveal-delay-3 {
+    transition-delay: 180ms;
+  }
+}
+
+/* Barra de progreso oculta cuando no hay soporte de scroll-timeline o reduced-motion */
+.scroll-progress-bar {
+  display: none;
+}

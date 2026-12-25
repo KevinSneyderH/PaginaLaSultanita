@@ -7,3 +7,5 @@ Sube aquí las imágenes .webp:
 - perfiles-laminas.webp
 - metales-no-ferrosos.webp
 - chatarra-industrial.webp
+- fachada-local.webp
+- patio-laminas.webp
