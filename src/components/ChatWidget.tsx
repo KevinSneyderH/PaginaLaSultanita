@@ -3,8 +3,8 @@ import { MessageCircle, X } from "lucide-react";
 import ChatPanel from "./chat/ChatPanel";
 
 /**
- * Widget flotante del asistente cotizador conectado al inventario Excel (.xlsx)
- * con soporte de medidas en pulgadas y cortes personalizados de lámina y tubería.
+ * Widget flotante del asistente cotizador conectado al catálogo Excel (.xlsx).
+ * Mantiene el panel montado para no perder el historial al minimizarlo.
  */
 export default function ChatWidget() {
   const [open, setOpen] = useState(false);
@@ -20,15 +20,26 @@ export default function ChatWidget() {
 
   return (
     <>
+      {/* Fondo sutil en celular para cerrar tocando afuera */}
       {open && (
         <div
-          role="dialog"
-          aria-label="Asistente cotizador de Recuperadora La Sultanita"
-          className="chat-popover-panel fixed inset-x-2 bottom-2 z-50 flex h-[min(86dvh,42rem)] flex-col overflow-hidden rounded-2xl border border-brand/25 bg-white shadow-2xl dark:border-white/15 dark:bg-navy-3 sm:inset-x-auto sm:bottom-24 sm:right-6 sm:h-[min(40rem,calc(100dvh-7.5rem))] sm:w-[25.5rem]"
-        >
-          <ChatPanel onClose={() => setOpen(false)} />
-        </div>
+          aria-hidden
+          onClick={() => setOpen(false)}
+          className="fixed inset-0 z-40 bg-night/45 backdrop-blur-[1px] sm:hidden"
+        />
       )}
+
+      {/* Se mantiene montado para conservar las cotizaciones si el cliente cierra para revisar fotos/mapa */}
+      <div
+        role="dialog"
+        aria-label="Asistente cotizador de Recuperadora La Sultanita"
+        aria-hidden={!open}
+        className={`chat-popover-panel fixed inset-x-2 bottom-2 z-50 h-[min(88dvh,43rem)] flex-col overflow-hidden rounded-2xl border border-brand/25 bg-white shadow-2xl dark:border-white/15 dark:bg-navy-3 sm:inset-x-auto sm:bottom-24 sm:right-6 sm:h-[min(41rem,calc(100dvh-7.5rem))] sm:w-[26rem] ${
+          open ? "flex" : "hidden"
+        }`}
+      >
+        <ChatPanel isOpen={open} onClose={() => setOpen(false)} />
+      </div>
 
       <div
         className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom,0px))] right-[max(1rem,env(safe-area-inset-right,0px))] z-50 items-center gap-2 sm:bottom-6 sm:right-6 ${
@@ -39,7 +50,7 @@ export default function ChatWidget() {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="hidden rounded-full border border-brand/20 bg-white px-3.5 py-2 text-xs font-bold text-navy shadow-lg transition hover:bg-brand-soft dark:border-white/15 dark:bg-navy-3 dark:text-white dark:hover:bg-navy-2 sm:inline-flex"
+            className="hidden rounded-full border border-brand/20 bg-white px-3.5 py-2 text-xs font-bold text-navy shadow-lg transition hover:bg-brand-soft active:scale-95 dark:border-white/15 dark:bg-navy-3 dark:text-white dark:hover:bg-navy-2 sm:inline-flex"
           >
             Cotizar tubos o cortes
           </button>

@@ -309,3 +309,40 @@ dialog::backdrop {
 .scroll-progress-bar {
   display: none;
 }
+
+/* Barra horizontal limpia para accesos rápidos del chatbot */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes typing-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    translate: 0 0;
+  }
+  30% {
+    opacity: 1;
+    translate: 0 -3px;
+  }
+}
+
+.typing-dot {
+  opacity: 0.65;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .typing-dot {
+    animation: typing-dot 1.1s ease-in-out infinite;
+  }
+  .typing-dot-2 {
+    animation-delay: 150ms;
+  }
+  .typing-dot-3 {
+    animation-delay: 300ms;
+  }
+}
+

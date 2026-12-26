@@ -180,4 +180,13 @@ describe("LocalExcelChatProvider conversational flows", () => {
     expect(res.response.products?.length).toBeGreaterThanOrEqual(2);
     expect(res.response.text.toLowerCase()).toContain("equivalentes");
   });
+
+  test("replies warmly to polite thanks/closing messages", async () => {
+    const inv = await loadTestInventory();
+    const bot = new LocalExcelChatProvider();
+
+    const res = await bot.sendMessage("Muchas gracias!", inv, {});
+    expect(res.response.text.toLowerCase()).toContain("con mucho gusto");
+    expect(res.response.whatsappFallback).toBeDefined();
+  });
 });

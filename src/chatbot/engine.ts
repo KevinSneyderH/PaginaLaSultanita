@@ -215,6 +215,16 @@ export const INITIAL_QUICK_REPLIES: QuickReply[] = [
   { label: "Horarios y ubicación", prompt: "¿Cuáles son los horarios y la dirección?" },
 ];
 
+export const PERSISTENT_SHORTCUTS: QuickReply[] = [
+  { label: "📐 Corte", prompt: "Cotizar corte", action: "open-cut-form" },
+  { label: "Tubos", prompt: "¿Qué tubería tienen disponible?" },
+  { label: "Láminas", prompt: "Muéstrame las láminas disponibles" },
+  { label: "Perfiles", prompt: "¿Qué ángulos, canales y vigas tienen?" },
+  { label: "Metales", prompt: "¿Cuánto pagan por cobre, bronce y aluminio?" },
+  { label: "Horarios", prompt: "¿Cuáles son los horarios de atención?" },
+  { label: "Ubicación", prompt: "¿Cuál es la dirección?" },
+];
+
 export class LocalExcelChatProvider implements ChatProvider {
   readonly name = "LocalExcelChatProvider";
 
@@ -230,10 +240,33 @@ export class LocalExcelChatProvider implements ChatProvider {
     if (/^(hola|buenas|buenos dias|buenas tardes|buenas noches|hey|menu|ayuda|inicio)\b/.test(text) && text.length < 28) {
       return {
         response: {
-          text: `¡Hola! Soy el asistente de ${business.shortName}. Puedo consultar nuestro catálogo en Excel (${inventory.products.length} referencias), calcular cortes personalizados de láminas y tubos en pulgadas o centímetros, y resolver dudas de horarios o ubicación.`,
+          text: `¡Hola! Soy el asistente de **${business.shortName}**. Puedo consultar nuestro catálogo (${inventory.products.length} referencias), calcular cortes personalizados de láminas y tubos en pulgadas o centímetros, y resolver dudas de horarios o ubicación.`,
           quickReplies: INITIAL_QUICK_REPLIES,
         },
         nextContext: {},
+      };
+    }
+
+    // 1b. Agradecimientos o cierres amables
+    if (
+      /^(gracias|muchas gracias|mil gracias|ok|okay|listo|vale|perfecto|excelente|genial|super|de una|chao|adios|hasta luego|todo claro)\b/.test(
+        text
+      ) &&
+      text.length < 32
+    ) {
+      return {
+        response: {
+          text: `¡Con mucho gusto! Cuando quieras confirmar disponibilidad o negociar precio por volumen, puedes escribirle directo al dueño por WhatsApp. Aquí sigo si necesitas otra medida o cotización.`,
+          quickReplies: [
+            { label: "📐 Cotizar otro corte", prompt: "Cotizar corte", action: "open-cut-form" },
+            { label: "Horarios y ubicación", prompt: "¿Cuáles son los horarios y la dirección?" },
+          ],
+          whatsappFallback: {
+            label: "Escribir al dueño por WhatsApp",
+            message: business.defaultWhatsappMessage,
+          },
+        },
+        nextContext: context,
       };
     }
 
